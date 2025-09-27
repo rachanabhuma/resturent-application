@@ -57,54 +57,60 @@
 <center>
 <div class="order">
     <form id="orderForm">
-        <div class="image">
-            <img src="hyyy.jpg" style="border-radius:50%;width:80px;height:80px">
-            <h1>RMKP</h1>
-        </div>   
-        <h1 style="text-align: left;">Enter your details</h1>
+    <div class="image">
+        <img src="hyyy.jpg" style="border-radius:50%;width:80px;height:80px">
+        <h1>RMKP</h1>
+    </div>   
+    <h1 style="text-align: left;">Enter your details</h1>
 
-        <label>Enter your name: </label>
-        <input type="text" name="name" required>
-        <!-- <label>Last name: </label>
-        <input type="text" name="lastname" required> -->
-        <label>Phone number:</label>
-        <input type="text" name="phone" required>
-        <label>Email:</label>
-        <input type="email" name="email" required>
-        <label>Enter your door no</label>
-        <input type="text" name="door" required>
-        <label>Enter your address</label>
-        <input type="text" name="address" required>
+    <label>Enter your name: </label>
+    <input type="text" name="name" required>
+    <label>Phone number:</label>
+    <input type="text" name="phone" required>
+    <label>Email:</label>
+    <input type="email" name="email" required>
+    <label>Enter your door no</label>
+    <input type="text" name="door" required>
+    <label>Enter your address</label>
+    <input type="text" name="address" required>
 
-        <div style="text-align:center;">
-            <button type="submit">Order</button>
-            <button type="button" style="background-color: bisque;" onclick="history.back()">Back</button>
-        </div>
-    </form>
-</div>
-</center>
+    <div style="text-align:center;">
+        <button type="submit">Order</button>
+        <button type="button" style="background-color: bisque;" onclick="history.back()">Back</button>
+    </div>
+</form>
 
-<!-- EmailJS SDK -->
-<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 <script>
-   // Initialize EmailJS
-   (function(){
-       emailjs.init("lbc9MVVXdNJm6MwCC"); // Replace with your EmailJS public key
-   })();
+  // Initialize EmailJS
+  emailjs.init("lbc9MVVXdNJm6MwCC");
 
-   // Form submission
-   document.getElementById('orderForm').addEventListener('submit', function(e){
-       e.preventDefault(); // prevent default form submission
+  const form = document.getElementById("orderForm");
 
-       // Send email
-       emailjs.sendForm('service_vwlnvll', 'template_q1d52vn', this)
-       .then(function(){
-           alert('Order sent successfully!');
-           document.getElementById('orderForm').reset();
-       }, function(error){
-           alert('Failed to send order. Please try again.\n'+JSON.stringify(error));
-       });
-   });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // Collect form data
+    const formData = {
+      name: form.name.value,
+      phone: form.phone.value,
+      email: form.email.value,
+      door: form.door.value,
+      address: form.address.value
+    };
+
+    // Log form data to console
+    console.log("Form Data:", formData);
+
+    // Send EmailJS
+    try {
+      await emailjs.send("service_vwlnvll", "template_q1d52vn", formData);
+      alert("✅ Order sent successfully!");
+      form.reset();
+    } catch (err) {
+      alert("❌ Failed to send order: " + JSON.stringify(err));
+    }
+  });
 </script>
 </body>
 </html>

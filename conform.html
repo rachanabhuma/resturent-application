@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: rgb(215, 213, 209);
+}
+
+.card {
+    background-color: rgb(60, 52, 52);
+    border-radius: 50px;
+    box-shadow: 0 0 10px #4542476a;
+    padding: 20px;
+    text-align: center;
+    box-sizing: 600px 500px;
+}
+h2{
+    color: #f72121;
+}
+button {
+        
+        height: 50px;
+        width: 100PX;
+
+        line-height: 40px;
+        border-radius: 40px;
+        margin: 10px 0px;
+        box-shadow: 0px 0px 5px rgba(0, 0,0, 0.3);
+        color:white;
+        font-size: 12px;
+        text-transform: uppercase;
+        border-color: aliceblue;
+    }
+
+button:hover {
+    background-color: #9ebcec;
+}
+
+.hidden {
+    display: none;
+    border-color: solid black;
+}
+
+.content {
+    padding: 20px;
+}
+.star {
+  font-size: 10vh;
+  cursor: pointer;
+}
+ 
+.one {
+  color: rgb(255, 0, 0);
+}
+ 
+.two {
+  color: rgb(255, 106, 0);
+}
+ 
+.three {
+  color: rgb(251, 255, 120);
+}
+ 
+.four {
+  color: rgb(255, 255, 0);
+}
+ 
+.five {
+  color: rgb(24, 159, 14);
+}
+
+</style>
+<body>
+    <div class="card">
+        <div class="image">
+            <img src="logo.png"style="border-radius:50%;width:80px;height:8 0px">
+            
+        </div>   
+        <div class="content">
+            <h2 style>YOUR ORDER CONFORMED</h2>
+            <button onclick="openGift()" style="background: rgb(47, 121, 190);">OK</button>
+            <button onclick="location.href='order.html'" style="background:#4542476a;">back</button>
+            <div id="gift" class="hidden">
+                <h2 style="color: beige;"> RATE US</h2>
+                <span onclick="gfg(1)"class="star">★</span>
+                <span onclick="gfg(2)"class="star">★</span>
+                <span onclick="gfg(3)"class="star">★</span>
+                <span onclick="gfg(4)"class="star">★</span>
+                <span onclick="gfg(5)"class="star">★</span><br>
+            <button onclick="thanks()" style="background: rgb(47, 121, 190);">submit</button>
+            <div id="a" class="hidden" style="color: greenyellow;">THANKYOU FOR RATE US</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function openGift() {
+        var gift = document.getElementById('gift');
+        gift.classList.remove('hidden');
+    }
+    let stars = document.getElementsByClassName("star");
+    let output = document.getElementById("output");
+    function gfg(n) {
+    remove();
+    for (let i = 0; i < n; i++) {
+        if (n == 1) cls = "one";
+        else if (n == 2) cls = "two";
+        else if (n == 3) cls = "three";
+        else if (n == 4) cls = "four";
+        else if (n == 5) cls = "five";
+        stars[i].className = "star " + cls;
+    }
+    output.innerText = "Rating is: " + n + "/5";
+    }
+    function remove() {
+    let i = 0;
+    while (i < 5) {
+        stars[i].className = "star";
+        i++;
+    }
+    }
+    function thanks() {
+        var gift = document.getElementById('a');
+        gift.classList.remove('hidden');
+    }
+
+ 
+    
+    </script>
+</body>
+</html>

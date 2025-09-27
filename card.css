@@ -1,0 +1,25 @@
+.bhuma{
+    display: grid;
+    grid-template-columns: 20% 20% 20% 40%;
+    height:800px;
+    width:1500px;
+
+}
+.orange{
+    background-color: orange;
+    width: 200px;
+
+}
+.hash{
+    background-color:white;
+}
+.red{
+    background-color: red;
+    border: top left radius 20px;
+    border-radius: 1000px 0px 0 1000px;
+    height:auto;
+    width:auto;
+}
+.red1{
+    background-color: red;
+}

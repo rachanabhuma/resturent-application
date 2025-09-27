@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Order Form</title>
+    <style>
+        .order{
+            border: 1px solid black;
+            width: 800px;
+            height: 900px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 20px rgba(0, 0,0, 0.75);
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+        form{
+            display:flex;
+            flex-direction: column;
+            gap:10px;
+            box-sizing: border-box;
+            background-color: pink;
+            padding:40px;
+            width:100%;
+            height:100%;
+        }
+        h1{
+            font-size: 24px;
+            text-shadow: 0px 0px 2px rgba(0, 0,0, 0.5);
+        }
+        label{
+            color:rgba(23, 23, 30, 0.8);
+            text-align:left;
+        }
+        input,select{
+            height:40px;
+            border-radius: 20px;
+            padding: 0px 20px;
+            margin-bottom: 20px;
+            border:none;
+            color:black;
+        }
+        button{
+            background: rgb(128, 128, 219);
+            height: 50px;
+            width: 150px;
+            border-radius: 40px;
+            margin: 10px 0px;
+            font-size: 14px;
+            text-transform: uppercase;
+            border:none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<center>
+<div class="order">
+    <form id="orderForm">
+        <div class="image">
+            <img src="hyyy.jpg" style="border-radius:50%;width:80px;height:80px">
+            <h1>RMKP</h1>
+        </div>   
+        <h1 style="text-align: left;">Enter your details</h1>
+
+        <label>Enter your name: </label>
+        <input type="text" name="name" required>
+        <!-- <label>Last name: </label>
+        <input type="text" name="lastname" required> -->
+        <label>Phone number:</label>
+        <input type="text" name="phone" required>
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        <label>Enter your door no</label>
+        <input type="text" name="door" required>
+        <label>Enter your address</label>
+        <input type="text" name="address" required>
+
+        <div style="text-align:center;">
+            <button type="submit">Order</button>
+            <button type="button" style="background-color: bisque;" onclick="history.back()">Back</button>
+        </div>
+    </form>
+</div>
+</center>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+   // Initialize EmailJS
+   (function(){
+       emailjs.init("lbc9MVVXdNJm6MwCC"); // Replace with your EmailJS public key
+   })();
+
+   // Form submission
+   document.getElementById('orderForm').addEventListener('submit', function(e){
+       e.preventDefault(); // prevent default form submission
+
+       // Send email
+       emailjs.sendForm('service_vwlnvll', 'template_q1d52vn', this)
+       .then(function(){
+           alert('Order sent successfully!');
+           document.getElementById('orderForm').reset();
+       }, function(error){
+           alert('Failed to send order. Please try again.\n'+JSON.stringify(error));
+       });
+   });
+</script>
+</body>
+</html>

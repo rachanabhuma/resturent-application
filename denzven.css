@@ -1,0 +1,62 @@
+header h1 {
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 10px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    color: black;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+header {
+    background-color: hwb(36 93% 5% / 0.899);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color:rgb(11, 7, 1)
+}
+.karna,button{
+    background-color: red;
+    border-radius: 30px;
+    width:100px;
+    height:30px;
+    text-align: center;
+    font-size: 15
+    px;
+
+}
+.kk{
+    padding:100px 100px;
+    
+}
+.h1{
+    margin-bottom: red;
+}
+img{
+    border-top-left-radius: 50%;
+    width:400px;
+    height:400px;
+}
+ 
+ 

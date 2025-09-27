@@ -1,0 +1,45 @@
+
+#name{
+    border:2px solid palegoldenrod;
+    background-color: #020202ca;
+    padding:20px 25px;
+    color:white;
+    text-align: left;
+    
+
+
+}
+#rollnum{
+    border:2px solid palegoldenrod;
+    background-color: white;
+    padding:20px 25px;
+
+}
+.R{
+    height:1700px;
+
+    width:700px;
+    padding:20px 25px;
+    background-color: rgba(13, 7, 1, 0.781);
+    color:aliceblue;
+   
+    
+
+
+}
+#m{
+    
+    color: antiquewhite;
+    text-align: center;
+    
+    
+
+}
+.n{
+    background-color: black;
+}
+
+
+
+
+
